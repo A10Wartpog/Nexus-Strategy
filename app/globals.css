@@ -52,3 +52,28 @@ section[id] {
     opacity: 0;
   }
 }
+
+/* Loader start states; without motion it never shows. The failsafe frees the page if JS never runs. */
+[data-loader-line] {
+  opacity: 0;
+}
+
+[data-loader-bar] {
+  transform: scaleX(0);
+}
+
+[data-loader] {
+  animation: loader-failsafe 0s 6s forwards;
+}
+
+@keyframes loader-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-loader] {
+    display: none;
+  }
+}

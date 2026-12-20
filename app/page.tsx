@@ -1,4 +1,5 @@
 import HomeScenes from "@/components/motion/HomeScenes";
+import Loader from "@/components/motion/Loader";
 import Hero from "@/components/sections/Hero";
 import Manifest from "@/components/sections/Manifest";
 import Process from "@/components/sections/Process";
@@ -10,6 +11,7 @@ export default function Home() {
     <>
       {/* First, so its cleanup runs before the pinned hero is removed */}
       <HomeScenes />
+      <Loader />
       <Hero />
       <Manifest />
       <Services />

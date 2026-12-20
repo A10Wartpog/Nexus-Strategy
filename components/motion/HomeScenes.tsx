@@ -4,6 +4,8 @@ import { useLayoutEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+import { LOADER_DONE } from "./Loader";
+
 gsap.registerPlugin(ScrollTrigger);
 
 // Initial hidden states live in globals.css, so nothing flashes before hydration.
@@ -13,8 +15,12 @@ export default function HomeScenes() {
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap
-        .timeline({ defaults: { ease: "power3.out", duration: 1 } })
+      // Wait for the loader if it is still covering the page
+      const loader = document.querySelector<HTMLElement>("[data-loader]");
+      const loading = !!loader && getComputedStyle(loader).display !== "none";
+
+      const intro = gsap
+        .timeline({ paused: loading, defaults: { ease: "power3.out", duration: 1 } })
         .fromTo("[data-hero-waves] svg", { opacity: 0 }, { opacity: 1, duration: 1.6 }, 0)
         .fromTo(
           "[data-hero-line]",
@@ -23,6 +29,9 @@ export default function HomeScenes() {
           0.15,
         )
         .fromTo("[data-hero-fade]", { y: 24, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1 }, 0.6);
+
+      const start = () => intro.play();
+      if (loading) window.addEventListener(LOADER_DONE, start, { once: true });
 
       // Scrubbed tweens target wrappers, so they never fight the intro
       gsap
@@ -71,6 +80,8 @@ export default function HomeScenes() {
         ScrollTrigger.refresh();
         document.getElementById(hash)?.scrollIntoView();
       }
+
+      return () => window.removeEventListener(LOADER_DONE, start);
     });
 
     return () => mm.revert();
