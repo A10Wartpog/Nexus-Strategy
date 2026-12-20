@@ -8,6 +8,7 @@ export default function Services() {
         {services.items.map((item) => (
           <li
             key={item.name}
+            data-reveal
             className="grid grid-cols-2 items-baseline gap-16 border-t border-line py-10"
           >
             <h3 className="font-mono text-3xl font-medium">{item.name}</h3>

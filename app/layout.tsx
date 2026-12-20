@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Geist, JetBrains_Mono } from "next/font/google";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import SmoothScroll from "@/components/motion/SmoothScroll";
 import { site } from "@/content/home";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 // latin-ext contains the Romanian ă, ș and ț
@@ -27,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="font-sans">
         {/* Mount point for the future three.js canvas. Sections without bg-ink reveal it. */}
         <div id="scene" aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10" />
+        <SmoothScroll />
         <Header />
         <main>{children}</main>
         <Footer />

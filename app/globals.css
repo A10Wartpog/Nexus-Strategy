@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-ink: #070807;
-  --color-line: #272b26;
-  --color-paper: #eff1ea;
-  --color-mute: #969c90;
-  --color-lime: #c6ff1a;
+  --color-ink: #09080c;
+  --color-plum: #1c1429;
+  --color-graphite: #18171c;
+  --color-line: #2b2931;
+  --color-paper: #ece9f2;
+  --color-mute: #9b96a7;
+  --color-accent: #a78bfa;
   --font-sans: var(--font-geist);
   --font-mono: var(--font-jetbrains);
 
@@ -32,11 +34,21 @@ section[id] {
 }
 
 ::selection {
-  background: var(--color-lime);
+  background: var(--color-accent);
   color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-lime);
+  outline: 2px solid var(--color-accent);
   outline-offset: 4px;
+}
+
+/* Start states for the GSAP intro and reveals. Opacity only, so no layout shift. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-hero-waves] svg,
+  [data-hero-line],
+  [data-hero-fade],
+  [data-reveal] {
+    opacity: 0;
+  }
 }

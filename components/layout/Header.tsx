@@ -9,7 +9,7 @@ export default function Header() {
       </Link>
       <nav aria-label="Navigare principală" className="flex gap-10">
         {nav.map((item) => (
-          <Link key={item.href} href={item.href} className="transition-colors hover:text-lime">
+          <Link key={item.href} href={item.href} className="transition-colors hover:text-accent">
             {item.label}
           </Link>
         ))}
