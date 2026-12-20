@@ -62,6 +62,26 @@ export default function HomeScenes() {
           ),
       });
 
+      // Services: the active item stays bright and drives the counter. Opacity only, no layout shift.
+      const services = gsap.utils.toArray<HTMLElement>("[data-service]");
+      const counter = document.querySelector<HTMLElement>("[data-services-count]");
+      const total = String(services.length).padStart(2, "0");
+      services.forEach((service, i) => {
+        const body = service.querySelector("[data-service-body]");
+        gsap.set(body, { opacity: i === 0 ? 1 : 0.35 });
+        ScrollTrigger.create({
+          trigger: service,
+          start: "top center",
+          end: "bottom center",
+          onToggle: (self) => {
+            gsap.to(body, { opacity: self.isActive ? 1 : 0.35, duration: 0.4, overwrite: true });
+            if (self.isActive && counter) {
+              counter.textContent = `${String(i + 1).padStart(2, "0")} / ${total}`;
+            }
+          },
+        });
+      });
+
       gsap.utils.toArray<HTMLElement>("[data-cover]").forEach((cover) => {
         gsap.to(cover.querySelectorAll("path"), {
           strokeDashoffset: 0,
