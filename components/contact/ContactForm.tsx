@@ -55,7 +55,7 @@ export default function ContactForm() {
         </label>
         <button
           type="submit"
-          className="justify-self-start bg-accent px-8 py-4 font-mono font-bold text-ink transition-colors hover:bg-paper"
+          className="btn-glow justify-self-start px-8 py-4 font-mono font-bold"
         >
           {contact.submit}
         </button>

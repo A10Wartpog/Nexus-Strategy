@@ -13,7 +13,7 @@ export default function ContactCta() {
       <div data-reveal className="mt-12">
         <Link
           href="/contact"
-          className="inline-block bg-accent px-8 py-4 font-mono font-bold text-ink transition-colors hover:bg-paper"
+          className="btn-glow inline-block px-8 py-4 font-mono font-bold"
         >
           {contactCta.button}
         </Link>

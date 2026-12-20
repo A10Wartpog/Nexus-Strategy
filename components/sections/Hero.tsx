@@ -33,7 +33,7 @@ export default function Hero() {
         <div data-hero-fade className="shrink-0">
           <a
             href="#proiecte"
-            className="block bg-accent px-8 py-4 font-mono font-bold text-ink transition-colors hover:bg-paper"
+            className="btn-glow block px-8 py-4 font-mono font-bold"
           >
             {hero.cta}
           </a>
