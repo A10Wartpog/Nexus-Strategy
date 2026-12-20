@@ -1,3 +1,4 @@
+import ProjectCover from "@/components/ProjectCover";
 import { projects } from "@/content/home";
 
 export default function Projects() {
@@ -7,17 +8,18 @@ export default function Projects() {
       <ul className="mt-16 grid grid-cols-3 gap-8">
         {projects.items.map((item) => (
           <li key={item.name} data-reveal>
-            <div className="relative aspect-[4/5] overflow-hidden border border-dashed border-line bg-graphite">
-              <div
-                data-parallax
-                className="absolute inset-0 grid place-items-center font-mono text-sm text-mute"
-              >
-                {projects.photo}
-              </div>
+            <div
+              data-cover
+              className="relative aspect-[4/5] overflow-hidden border border-line bg-graphite"
+            >
+              <ProjectCover motif={item.motif} />
             </div>
             <h3 className="mt-6 font-mono text-2xl font-bold">{item.name}</h3>
             <p className="mt-2 font-mono text-sm text-accent">{item.type}</p>
             <p className="mt-4 max-w-[36ch] text-mute">{item.text}</p>
+            <p className="mt-6 max-w-[36ch] border-t border-line pt-4 font-mono text-sm">
+              {item.result}
+            </p>
           </li>
         ))}
       </ul>

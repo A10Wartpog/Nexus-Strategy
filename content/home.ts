@@ -43,24 +43,29 @@ export const services = {
 
 export const projects = {
   title: "Proiecte",
-  photo: "Loc pentru fotografie",
   items: [
     {
       name: "Brutăria Alba",
       type: "Branding",
       text: "O identitate nouă pentru o brutărie de cartier care se extinde.",
+      result: "+42% vânzări în primele șase luni",
+      motif: "wheat",
     },
     {
       name: "Volt Urban",
       type: "Campanie digitală",
       text: "Lansarea unui serviciu de biciclete electrice în oraș.",
+      result: "12.000 de curse în prima lună",
+      motif: "wheel",
     },
     {
       name: "Casa Munte",
       type: "Strategie și conținut",
       text: "O poveste de brand pentru o pensiune deschisă tot anul.",
+      result: "78% grad de ocupare în extrasezon",
+      motif: "ridges",
     },
-  ],
+  ] as const,
 };
 
 export const process = {

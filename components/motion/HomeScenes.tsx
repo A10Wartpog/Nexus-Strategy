@@ -62,16 +62,14 @@ export default function HomeScenes() {
           ),
       });
 
-      gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((layer) => {
-        gsap.fromTo(
-          layer,
-          { yPercent: -6 },
-          {
-            yPercent: 6,
-            ease: "none",
-            scrollTrigger: { trigger: layer.parentElement, scrub: true },
-          },
-        );
+      gsap.utils.toArray<HTMLElement>("[data-cover]").forEach((cover) => {
+        gsap.to(cover.querySelectorAll("path"), {
+          strokeDashoffset: 0,
+          duration: 1.4,
+          ease: "power2.out",
+          stagger: 0.05,
+          scrollTrigger: { trigger: cover, start: "top 80%", once: true },
+        });
       });
 
       // The browser jumped to the hash before the pin spacer existed, so jump again
