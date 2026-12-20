@@ -1,4 +1,5 @@
 import HomeScenes from "@/components/motion/HomeScenes";
+import ContactCta from "@/components/sections/ContactCta";
 import Loader from "@/components/motion/Loader";
 import Hero from "@/components/sections/Hero";
 import Manifest from "@/components/sections/Manifest";
@@ -17,6 +18,7 @@ export default function Home() {
       <Services />
       <Projects />
       <Process />
+      <ContactCta />
     </>
   );
 }

@@ -9,6 +9,7 @@ export const nav = [
   { label: "Servicii", href: "/#servicii" },
   { label: "Proiecte", href: "/#proiecte" },
   { label: "Proces", href: "/#proces" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const hero = {
@@ -76,4 +77,38 @@ export const process = {
     { name: "Construim", text: "Creăm identitatea, mesajele și materialele." },
     { name: "Lansăm", text: "Publicăm, măsurăm și îmbunătățim." },
   ],
+};
+
+export const contactCta = {
+  title: "Ai un proiect în minte?",
+  text: "Spune-ne unde vrei să ajungi. Îți răspundem în cel mult două zile lucrătoare.",
+  button: "Scrie-ne",
+};
+
+export const contact = {
+  title: "Hai să vorbim",
+  lead: "Câteva rânduri despre afacerea ta sunt de ajuns. Restul îl lămurim într-un apel sau la o cafea.",
+  placeholder: "Alege o opțiune",
+  fields: {
+    name: "Nume",
+    email: "Email",
+    service: "Serviciu dorit",
+    budget: "Buget estimat",
+    message: "Mesaj",
+  },
+  services: [...services.items.map((item) => item.name), "Încă nu știu"],
+  budgets: ["Sub 2.000 €", "2.000 – 5.000 €", "5.000 – 15.000 €", "Peste 15.000 €"],
+  submit: "Trimite mesajul",
+  success: {
+    title: "Mulțumim!",
+    text: "Am primit mesajul tău. Revenim cu un răspuns în cel mult două zile lucrătoare.",
+    back: "Înapoi la pagina principală",
+  },
+  meta: "Contact | Nexus Strategy",
+  map: {
+    title: "Vrei să ne vedem față în față?",
+    text: "Ne găsești în centrul Petroșaniului. Scrie-ne mai sus și stabilim o oră pentru o cafea.",
+    link: "Deschide harta mare",
+    frame: "Hartă: centrul Petroșaniului",
+  },
 };
