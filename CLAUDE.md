@@ -9,7 +9,8 @@
 - Keep Romanian UI copy verbatim unless asked to rewrite; preserve diacritics.
 - Sync Lenis RAF with GSAP ticker and dispose/revert triggers on unmount/route change.
 - Respect `prefers-reduced-motion` and keep layout/CLS stable across breakpoints.
-- Interview first when requirements are ambiguous; report exact verification outputs.
+- Interview the user about ANYTHING that is not clear before acting; do not fill gaps with assumptions.
+- Report exact verification outputs.
 
 ## Avoid
 - Unrequested abstractions, decorative widgets, or speculative refactors.

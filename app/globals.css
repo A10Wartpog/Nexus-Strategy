@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #070807;
+  --color-line: #272b26;
+  --color-paper: #eff1ea;
+  --color-mute: #969c90;
+  --color-lime: #c6ff1a;
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-jetbrains);
+
+  /* Fluid from 1024px up to about 1920px */
+  --spacing-gutter: clamp(2.5rem, 5vw, 6rem);
+  --spacing-section: clamp(7rem, 12vw, 14rem);
+  --text-display: clamp(6rem, 11.5vw, 14rem);
+  --text-title: clamp(2.5rem, 4.2vw, 5rem);
+  --text-lead: clamp(1.125rem, 1.4vw, 1.625rem);
+}
+
+html {
+  color-scheme: dark;
+  background: var(--color-ink);
+}
+
+body {
+  min-width: 1024px;
+  color: var(--color-paper);
+}
+
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 4px;
+}
