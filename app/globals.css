@@ -95,6 +95,10 @@ section[id] {
     opacity: 0;
   }
 
+  [data-manifest-word] {
+    opacity: 0.18;
+  }
+
   [data-cover] path {
     stroke-dashoffset: 1;
   }

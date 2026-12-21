@@ -51,6 +51,19 @@ export default function HomeScenes() {
         .to("[data-hero-waves]", { yPercent: -18, opacity: 0 }, 0)
         .to("[data-hero-exit]", { opacity: 0, y: -32, duration: 0.6 }, 0);
 
+      // Manifest: words light up one by one as the section scrolls through. Opacity only.
+      gsap.to("[data-manifest-word]", {
+        opacity: 1,
+        ease: "none",
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger: "[data-manifest]",
+          start: "top 80%",
+          end: "bottom 60%",
+          scrub: true,
+        },
+      });
+
       ScrollTrigger.batch("[data-reveal]", {
         start: "top 85%",
         once: true,

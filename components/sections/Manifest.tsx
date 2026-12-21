@@ -1,13 +1,17 @@
 import { manifest } from "@/content/home";
 
 export default function Manifest() {
+  const words = manifest.split(" ");
+
   return (
-    <section className="px-gutter py-section">
-      <p
-        data-reveal
-        className="max-w-[30ch] font-mono text-title leading-tight font-medium tracking-tight text-pretty"
-      >
-        {manifest}
+    <section data-manifest className="px-gutter py-section">
+      <p className="max-w-[30ch] font-mono text-title leading-tight font-medium tracking-tight text-pretty">
+        {words.map((word, i) => (
+          <span key={i}>
+            <span data-manifest-word>{word}</span>
+            {i < words.length - 1 ? " " : null}
+          </span>
+        ))}
       </p>
     </section>
   );
