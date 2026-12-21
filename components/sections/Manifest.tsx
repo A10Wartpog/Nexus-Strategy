@@ -4,7 +4,7 @@ export default function Manifest() {
   const words = manifest.split(" ");
 
   return (
-    <section data-manifest className="px-gutter py-section">
+    <section data-manifest data-snap className="px-gutter py-section">
       <p className="max-w-[30ch] font-mono text-title leading-tight font-medium tracking-tight text-pretty">
         {words.map((word, i) => (
           <span key={i}>

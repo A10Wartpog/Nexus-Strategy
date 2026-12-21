@@ -5,6 +5,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 
+import { attachSnap } from "./snap";
+
 gsap.registerPlugin(ScrollTrigger);
 
 export default function SmoothScroll() {
@@ -18,6 +20,7 @@ export default function SmoothScroll() {
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(raf);
       gsap.ticker.lagSmoothing(0);
+      const detachSnap = attachSnap(lenis);
 
       // Capture phase, so this runs before the Next <Link> handler
       const onClick = (event: MouseEvent) => {
@@ -37,6 +40,7 @@ export default function SmoothScroll() {
 
       return () => {
         document.removeEventListener("click", onClick, true);
+        detachSnap();
         gsap.ticker.remove(raf);
         gsap.ticker.lagSmoothing(500, 33); // GSAP defaults
         lenis.destroy();

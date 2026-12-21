@@ -1,4 +1,5 @@
-import GlassScene from "@/components/motion/GlassScene";
+import ClosingWaves from "@/components/ClosingWaves";
+import GlassScene from"@/components/motion/GlassScene";
 import HomeScenes from "@/components/motion/HomeScenes";
 import ContactCta from "@/components/sections/ContactCta";
 import Loader from "@/components/motion/Loader";
@@ -19,8 +20,11 @@ export default function Home() {
       <Manifest />
       <Services />
       <Projects />
-      <Process />
-      <ContactCta />
+      <div data-closing className="relative isolate overflow-hidden">
+        <ClosingWaves />
+        <Process />
+        <ContactCta />
+      </div>
     </>
   );
 }

@@ -24,6 +24,7 @@ export default function Services() {
               key={item.name}
               data-reveal
               data-service
+              data-snap
               data-index={i + 1}
               className="flex min-h-[60vh] flex-col justify-center"
             >

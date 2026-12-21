@@ -3,7 +3,7 @@ import { projects } from "@/content/home";
 
 export default function Projects() {
   return (
-    <section id="proiecte" className="bg-ink px-gutter py-section">
+    <section id="proiecte" data-snap className="bg-ink px-gutter py-section">
       <h2 className="font-mono text-title font-bold tracking-tight">{projects.title}</h2>
       <ul className="mt-16 grid grid-cols-3 gap-8">
         {projects.items.map((item) => (

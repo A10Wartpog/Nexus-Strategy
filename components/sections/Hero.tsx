@@ -5,6 +5,7 @@ export default function Hero() {
   return (
     <section
       data-hero
+      data-snap="top"
       className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_35%,var(--color-plum),transparent_70%)] px-gutter pt-24 pb-16"
     >
       <div data-hero-waves className="absolute inset-x-0 top-16 -z-10 h-3/5">

@@ -59,7 +59,7 @@ export default function HomeScenes() {
         scrollTrigger: {
           trigger: "[data-manifest]",
           start: "top 80%",
-          end: "bottom 60%",
+          end: "center center", // fully lit where the scroll snaps
           scrub: true,
         },
       });
