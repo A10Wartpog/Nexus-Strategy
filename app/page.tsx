@@ -1,3 +1,4 @@
+import GlassScene from "@/components/motion/GlassScene";
 import HomeScenes from "@/components/motion/HomeScenes";
 import ContactCta from "@/components/sections/ContactCta";
 import Loader from "@/components/motion/Loader";
@@ -12,6 +13,7 @@ export default function Home() {
     <>
       {/* First, so its cleanup runs before the pinned hero is removed */}
       <HomeScenes />
+      <GlassScene />
       <Loader />
       <Hero />
       <Manifest />

@@ -27,8 +27,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ro" className={`${geist.variable} ${jetbrains.variable} antialiased`}>
       <body className="font-sans">
-        {/* Mount point for the future three.js canvas. Sections without bg-ink reveal it. */}
-        <div id="scene" aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10" />
         <SmoothScroll />
         <Header />
         <main>{children}</main>
