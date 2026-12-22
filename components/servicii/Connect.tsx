@@ -54,7 +54,7 @@ export default function Connect() {
       </h2>
       <div className="mt-16 space-y-[7vh] font-mono text-[length:clamp(2rem,3.3vw,4rem)] leading-tight font-bold tracking-tighter">
         {sentences.map((sentence, i) => (
-          <p key={sentence} data-connect-line className={STEPS[i]}>
+          <p key={sentence} data-connect-line className={`${STEPS[i]} max-md:ml-0`}>
             {sentence}
           </p>
         ))}

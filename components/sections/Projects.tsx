@@ -8,7 +8,7 @@ export default function Projects() {
       <h2 className="font-mono text-title font-bold tracking-tight">
         <TitleLink href="/proiecte">{projects.title}</TitleLink>
       </h2>
-      <ul className="mt-16 grid grid-cols-3 gap-8">
+      <ul className="mt-16 grid grid-cols-3 gap-8 max-md:grid-cols-1 max-md:gap-14">
         {projects.items.map((item) => (
           <li key={item.name} data-reveal>
             <div

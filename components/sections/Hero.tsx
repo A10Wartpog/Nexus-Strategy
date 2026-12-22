@@ -27,7 +27,7 @@ export default function Hero() {
           </span>
         </span>
       </h1>
-      <div data-hero-exit className="mt-12 flex items-end justify-between gap-16">
+      <div data-hero-exit className="mt-12 flex items-end justify-between gap-16 max-md:flex-col max-md:items-start max-md:gap-8">
         <p data-hero-fade className="max-w-[38ch] text-lead text-pretty">
           {hero.lead}
         </p>

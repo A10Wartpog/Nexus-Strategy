@@ -11,17 +11,27 @@ gsap.registerPlugin(ScrollTrigger);
 
 let active: Lenis | null = null;
 
+// Panels can overlap (menu and page transition), so the page unfreezes with the last release
+let locks = 0;
+let unfrozen = { overflow: "", scrollbarGutter: "" };
+
 // Freezes page scrolling, e.g. under a full-screen panel. Returns the release.
 export function lockScroll() {
   const html = document.documentElement;
-  const { overflow, scrollbarGutter } = html.style;
-  // The gutter stays reserved so the layout does not shift
-  html.style.overflow = "hidden";
-  html.style.scrollbarGutter = "stable";
+  if (locks++ === 0) {
+    const { overflow, scrollbarGutter } = html.style;
+    unfrozen = { overflow, scrollbarGutter };
+    // The gutter stays reserved so the layout does not shift
+    html.style.overflow = "hidden";
+    html.style.scrollbarGutter = "stable";
+  }
   active?.stop();
+  let held = true;
   return () => {
-    html.style.overflow = overflow;
-    html.style.scrollbarGutter = scrollbarGutter;
+    if (!held) return;
+    held = false;
+    if (--locks > 0) return;
+    Object.assign(html.style, unfrozen);
     active?.start();
   };
 }
@@ -31,7 +41,7 @@ export function syncScroll(top?: number) {
   if (top !== undefined) window.scrollTo({ top, behavior: "instant" });
   // Restarting makes Lenis forget any scroll still in flight
   active?.stop();
-  active?.start();
+  if (!locks) active?.start();
   active?.resize();
 }
 

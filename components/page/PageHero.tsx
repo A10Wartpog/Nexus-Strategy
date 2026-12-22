@@ -71,7 +71,7 @@ export default function PageHero({ title, lead, theme }: Props) {
     <section
       ref={root}
       data-snap="top"
-      className="relative isolate flex min-h-[70svh] overflow-hidden flex-col justify-end bg-[radial-gradient(ellipse_at_70%_35%,var(--color-plum),transparent_70%)] px-gutter pt-32 pb-16"
+      className="relative isolate flex min-h-[70svh] overflow-hidden flex-col justify-end bg-[radial-gradient(ellipse_at_70%_35%,var(--color-plum),transparent_70%)] px-gutter pt-32 pb-16 max-lg:min-h-0 max-lg:pt-28"
     >
       <HeroLines theme={theme} />
       {/* The padding keeps descenders from being clipped */}

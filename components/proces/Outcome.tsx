@@ -10,7 +10,7 @@ export default function Outcome() {
   const [value, ...rest] = figure.split(" ");
 
   return (
-    <section data-snap className="relative isolate overflow-hidden px-gutter py-section">
+    <section data-snap className="relative isolate overflow-hidden px-gutter py-section max-lg:flex max-lg:flex-col">
       <RideMap />
       <h2 data-page-reveal className="font-mono text-title font-bold tracking-tight">
         {title}
@@ -29,7 +29,7 @@ export default function Outcome() {
       <div data-page-reveal className="mt-8">
         <Link
           href="/proiecte"
-          className="group inline-block font-mono text-lead font-bold transition-colors hover:text-accent focus-visible:text-accent motion-reduce:transition-none"
+          className="group inline-block font-mono text-lead font-bold transition-colors hover:text-accent focus-visible:text-accent motion-reduce:transition-none max-lg:py-2"
         >
           {link}
           <span

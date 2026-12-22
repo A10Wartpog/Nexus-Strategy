@@ -1,7 +1,7 @@
 import gsap from "gsap";
 import type * as THREE from "three";
 
-import { fitDistance, type Stage } from "@/components/three/stage";
+import { fitDistance, setQuality, type Stage } from "@/components/three/stage";
 import { createPyramid, PYRAMID_HEIGHT } from "@/components/three/pyramid";
 
 export type Selection = { open: number | null; hover: number | null };
@@ -36,7 +36,7 @@ export function createServiceScene(
   { T, RoundedBox, scene, camera, renderer, envMap, rim }: Stage,
   selection: () => Selection,
 ) {
-  renderer.transmissionResolutionScale = 0.75;
+  setQuality(renderer, 2, 0.75);
   const pyramid = createPyramid(T, envMap, RoundedBox);
   scene.add(pyramid.root, pyramid.backdrop);
 

@@ -1,4 +1,5 @@
 import { smooth } from "@/components/ClosingWaves";
+import { useNarrow } from "@/components/motion/media";
 import type { Theme } from "@/components/page/CtaWaves";
 
 // Wide screens crop the bottom of this box, so the drawings stay above y 520
@@ -64,15 +65,18 @@ const DRAWINGS: Record<Theme, () => string[]> = { services: braid, projects: rin
 
 // Each page's idea in thin lines. PageHero draws them in once.
 export default function HeroLines({ theme }: { theme: Theme }) {
+  const narrow = useNarrow();
+
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-[38%] [mask-image:linear-gradient(to_right,transparent,black_40%)]"
+      className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-[38%] [mask-image:linear-gradient(to_right,transparent,black_40%)] max-lg:top-16 max-lg:w-[85%] max-lg:opacity-50"
     >
       <svg
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        // Narrow screens show the whole drawing, cropped to where the lines are
+        viewBox={narrow ? "110 0 400 650" : `0 0 ${WIDTH} ${HEIGHT}`}
         // Scaled evenly: the drawing effect breaks on stretched lines
-        preserveAspectRatio="xMaxYMin slice"
+        preserveAspectRatio={narrow ? "xMaxYMid meet" : "xMaxYMin slice"}
         fill="none"
         stroke="currentColor"
         className="size-full text-accent [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"

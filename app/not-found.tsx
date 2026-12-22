@@ -51,9 +51,9 @@ export default function NotFound() {
       <h1 className="mt-6 min-h-[2lh] max-w-[22ch] font-mono text-title leading-tight font-bold tracking-tight text-balance">
         {notFound.title}
       </h1>
-      <div className="mt-10 flex items-end justify-between gap-16">
+      <div className="mt-10 flex items-end justify-between gap-16 max-md:flex-col max-md:items-start max-md:gap-8">
         <p className="max-w-[38ch] text-lead text-pretty">{notFound.text}</p>
-        <Link href="/" className="btn-glow shrink-0 px-8 py-4 font-mono font-bold">
+        <Link href="/" className="btn-glow shrink-0 px-8 py-4 font-mono font-bold max-md:self-stretch max-md:px-5 max-md:text-center">
           {contact.success.back}
         </Link>
       </div>

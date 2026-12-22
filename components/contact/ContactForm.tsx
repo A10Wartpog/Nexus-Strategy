@@ -6,7 +6,7 @@ import { contact } from "@/content/home";
 import Select from "./Select";
 
 const control =
-  "mt-2 block w-full border-b border-line bg-transparent py-3 text-paper transition-colors focus:border-accent focus:outline-none user-invalid:border-red-400";
+  "mt-2 block w-full border-b border-line bg-transparent py-3 text-paper transition-colors focus:border-accent focus:outline-none user-invalid:border-red-400 max-lg:text-base"; // under 16px, iOS zooms on focus
 const label = "block font-mono text-sm text-mute";
 
 export default function ContactForm() {
@@ -16,7 +16,7 @@ export default function ContactForm() {
 
   return (
     // Form and message share one grid cell, so the panel never changes height
-    <div className="grid border border-line bg-ink/80 p-10 backdrop-blur-sm">
+    <div className="grid border border-line bg-ink/80 p-10 backdrop-blur-sm max-md:p-5">
       <form
         className={`grid gap-8 [grid-area:1/1] ${sent ? "invisible" : ""}`}
         aria-hidden={sent}
@@ -35,7 +35,7 @@ export default function ContactForm() {
           {f.email}
           <input name="email" type="email" required autoComplete="email" className={control} />
         </label>
-        <div className="grid grid-cols-2 gap-8">
+        <div className="grid grid-cols-2 gap-8 max-md:grid-cols-1">
           <Select
             name="service"
             label={f.service}
@@ -65,7 +65,7 @@ export default function ContactForm() {
         ref={thanks}
         tabIndex={-1}
         aria-live="polite"
-        className={`content-center [grid-area:1/1] focus:outline-none ${sent ? "" : "invisible"}`}
+        className={`content-center [grid-area:1/1] focus:outline-none max-lg:content-end ${sent ? "" : "invisible"}`}
       >
         {sent && (
           <>
@@ -73,7 +73,7 @@ export default function ContactForm() {
             <p className="mt-6 max-w-[34ch] text-lead text-mute">{contact.success.text}</p>
             <Link
               href="/"
-              className="mt-10 inline-block font-mono text-accent underline underline-offset-4 hover:text-paper"
+              className="mt-10 inline-block font-mono text-accent underline underline-offset-4 hover:text-paper max-lg:py-3"
             >
               {contact.success.back}
             </Link>

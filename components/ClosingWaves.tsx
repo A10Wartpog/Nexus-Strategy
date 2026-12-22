@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+import { NARROW } from "@/components/motion/media";
+
 gsap.registerPlugin(ScrollTrigger);
 
 const LINES = 14;
@@ -21,10 +23,19 @@ export const bezier = (a: number, b: number, c: number, d: number, t: number) =>
 };
 
 // The route every line follows: in from the left, across, down the right side, back to the button
-function route({ width: w, height: h, x, y }: Box): Point[] {
+function route({ width: w, height: h, x, y }: Box, narrow: boolean): Point[] {
+  // Narrow screens have text across the full width, so the way down stays in the right margin
+  // and turns in only at the button's height
+  const edge = w - 10;
+  const down = narrow
+    ? [
+        [w * 0.66, h * 0.36, edge, h * 0.36, edge, y - 220, edge, y - 100],
+        [edge, y - 100, edge, y, w * 0.8, y, x, y],
+      ]
+    : [[w * 0.66, h * 0.36, w * 1.02, h * 0.36, w * 0.96, y, x, y]];
   const segments = [
     [-40, h * 0.06, w * 0.25, h * -0.02, w * 0.45, h * 0.36, w * 0.66, h * 0.36],
-    [w * 0.66, h * 0.36, w * 1.02, h * 0.36, w * 0.96, y, x, y],
+    ...down,
   ];
   const at = (i: number) => {
     const s = (i / STEPS) * segments.length;
@@ -46,7 +57,7 @@ export const smooth = (v: number) => {
 };
 
 // progress 0: spread along the whole route. 1: gathered into one line from the button end back.
-function linePath(points: Point[], line: number, t: number, progress: number) {
+function linePath(points: Point[], line: number, t: number, progress: number, scale: number) {
   const side = line - (LINES - 1) / 2;
   const d = points.map((p, i) => {
     const u = i / STEPS;
@@ -57,6 +68,7 @@ function linePath(points: Point[], line: number, t: number, progress: number) {
     const spread = pinch * (1 - gathered);
     const offset =
       spread *
+      scale *
       (side * SPREAD * (1 + 0.45 * Math.sin(u * 7 + line * 0.21)) +
         Math.sin(u * 11 + line * 0.33 + t) * DRIFT +
         Math.sin(u * 5 + line * 0.17 - t * 0.6) * DRIFT * 0.7);
@@ -90,10 +102,11 @@ export default function ClosingWaves() {
     const gradient = svg.querySelector("linearGradient");
     const state = { progress: 1, t: 0 };
     let points: Point[] = [];
+    let scale = 1; // of the spread and drift, smaller on narrow screens
 
     const draw = () => {
       paths.forEach((path, line) =>
-        path.setAttribute("d", linePath(points, line, state.t, state.progress)),
+        path.setAttribute("d", linePath(points, line, state.t, state.progress, scale)),
       );
     };
     const measure = () => {
@@ -104,7 +117,9 @@ export default function ClosingWaves() {
         x: x + target.offsetWidth,
         y: y + target.offsetHeight / 2,
       };
-      points = route(box);
+      const narrow = matchMedia(NARROW).matches;
+      points = route(box, narrow);
+      scale = narrow ? box.width / 1024 : 1;
       gradient?.setAttribute("y2", String(box.y));
       draw();
     };

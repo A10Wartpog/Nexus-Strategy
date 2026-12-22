@@ -4,6 +4,8 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+import { NARROW } from "@/components/motion/media";
+
 gsap.registerPlugin(ScrollTrigger);
 
 const WIDTH = 600;
@@ -75,8 +77,10 @@ export default function RideMap() {
     const mm = gsap.matchMedia();
 
     mm.add(
-      "(prefers-reduced-motion: no-preference)",
-      () => {
+      { motion: "(prefers-reduced-motion: no-preference)", narrow: NARROW },
+      (context) => {
+        const { motion, narrow } = context.conditions!;
+        if (!motion) return;
         gsap.fromTo(
           "[data-ride]",
           { strokeDashoffset: 1 },
@@ -86,9 +90,10 @@ export default function RideMap() {
             ease: "none",
             stagger: 0.08,
             scrollTrigger: {
-              trigger: root.current?.parentElement,
+              // On narrow screens the map is a band under the text, so it is timed by itself
+              trigger: narrow ? root.current : root.current?.parentElement,
               start: "top 80%",
-              end: "center 65%", // complete before the scroll snaps
+              end: narrow ? "bottom 80%" : "center 65%", // complete before the scroll snaps
               scrub: 0.5,
             },
           },
@@ -107,7 +112,7 @@ export default function RideMap() {
       preserveAspectRatio="xMidYMid slice"
       fill="none"
       aria-hidden="true"
-      className="pointer-events-none absolute inset-y-0 right-0 -z-10 h-full w-2/5 [mask-image:linear-gradient(to_right,transparent,black_45%)]"
+      className="pointer-events-none absolute inset-y-0 right-0 -z-10 h-full w-2/5 [mask-image:linear-gradient(to_right,transparent,black_45%)] max-lg:static max-lg:order-last max-lg:-mx-gutter max-lg:mt-12 max-lg:h-64 max-lg:w-[calc(100%+2*var(--spacing-gutter))] max-lg:shrink-0 max-lg:[mask-image:linear-gradient(to_bottom,transparent,black_45%)]"
     >
       <g transform={`rotate(-9 ${WIDTH / 2} ${HEIGHT / 2})`}>
         <path d={streets} className="stroke-line" />

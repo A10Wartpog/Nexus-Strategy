@@ -2,7 +2,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { createPyramid } from "@/components/three/pyramid";
-import { fitDistance, type Stage, type StageScene } from "@/components/three/stage";
+import { fitDistance, setQuality, type Stage, type StageScene } from "@/components/three/stage";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -62,8 +62,7 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 // `steps` is the list of the four step blocks; scroll through it drives the glass
 export function journeyScene(stage: Stage, steps: HTMLElement): StageScene {
   const { T, RoundedBox, scene, camera, renderer, envMap, rim } = stage;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-  renderer.transmissionResolutionScale = 0.75;
+  setQuality(renderer, 1.5, 0.75);
 
   const pyramid = createPyramid(T, envMap, RoundedBox);
   const disposables: { dispose: () => void }[] = [pyramid];

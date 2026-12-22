@@ -154,13 +154,13 @@ export default function Proiecte() {
             onClick={() => openStory(i)}
             onPointerEnter={() => lean(i, 1)}
             onPointerLeave={() => lean(i, 0)}
-            className="group grid cursor-pointer grid-cols-12 items-center gap-x-8 py-[9svh]"
+            className="group grid cursor-pointer grid-cols-12 items-center gap-x-8 py-[9svh] max-lg:flex max-lg:flex-col max-lg:items-stretch max-lg:gap-y-8 max-lg:py-[6svh]"
           >
             <div
               ref={(element) => {
                 view.current.slots[i] = element;
               }}
-              className={`relative ${LAYOUT[i].slot}`}
+              className={`relative max-lg:h-[46svh] ${LAYOUT[i].slot}`}
             >
               {!threeD && (
                 <div className="absolute inset-y-0 left-1/2 aspect-[4/5] max-w-full -translate-x-1/2 overflow-hidden bg-graphite">
@@ -193,11 +193,14 @@ export default function Proiecte() {
         ))}
       </ul>
 
-      {/* One canvas for all three emblems. It rises above the story while one is open. */}
+      {/* One canvas for all three emblems. It rises above the story while one is open; on narrow
+          screens it is then cut off under the story's top bar, where the emblem scrolls away. */}
       <div
         ref={canvas}
         aria-hidden="true"
-        className={`pointer-events-none fixed inset-0 mix-blend-screen ${open === null ? "z-10" : "z-[61]"}`}
+        className={`pointer-events-none fixed inset-0 mix-blend-screen max-lg:h-lvh ${
+          open === null ? "z-10" : "z-[61] max-lg:[clip-path:inset(5rem_0_0_0)]"
+        }`}
       />
 
       {open !== null && (

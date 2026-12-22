@@ -8,7 +8,7 @@ import { serviciiPage } from "@/content/servicii";
 const { title, items } = serviciiPage.faq;
 const longest = items.reduce((a, b) => (b.a.length > a.a.length ? b : a)).a;
 
-const QUESTION = "flex w-full items-center justify-between gap-8 py-5 text-left font-mono text-lead font-bold";
+const QUESTION = "flex w-full items-center justify-between gap-8 py-5 text-left font-mono text-lead font-bold max-lg:gap-4";
 const ANSWER = "max-w-[52ch] pb-6 text-lead text-pretty text-mute";
 
 // One answer open at a time. The list always reserves room for the longest one, so the
@@ -49,11 +49,11 @@ export default function Faq() {
   }, []);
 
   return (
-    <section data-snap className="grid grid-cols-12 content-start gap-8 px-gutter py-section">
-      <h2 data-page-reveal className="col-span-5 font-mono text-title font-bold tracking-tight">
+    <section data-snap className="grid grid-cols-12 content-start gap-8 px-gutter py-section max-lg:grid-cols-1">
+      <h2 data-page-reveal className="col-span-5 max-lg:col-span-full font-mono text-title font-bold tracking-tight">
         {title}
       </h2>
-      <div data-page-reveal className="col-span-7 grid">
+      <div data-page-reveal className="col-span-7 max-lg:col-span-full grid">
         <ul ref={list} className="col-start-1 row-start-1">
           {items.map((item, i) => {
             const active = open === i;
@@ -98,6 +98,8 @@ export default function Faq() {
           {items.map((item) => (
             <p key={item.q} className={QUESTION}>
               {item.q}
+              {/* Narrow screens wrap the questions, so the copy needs the sign's width too */}
+              <span className="hidden max-lg:inline">+</span>
             </p>
           ))}
           <p className={ANSWER}>{longest}</p>

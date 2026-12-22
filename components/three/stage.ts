@@ -2,6 +2,8 @@ import gsap from "gsap";
 import type * as THREE from "three";
 import type { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
+import { NARROW } from "@/components/motion/media";
+
 export type Stage = {
   T: typeof THREE;
   RoundedBox: typeof RoundedBoxGeometry;
@@ -23,6 +25,13 @@ type Options = { fov?: number; onUnsupported?: () => void };
 // Distance at which an object of this height fills this fraction of the canvas height
 export const fitDistance = (camera: THREE.PerspectiveCamera, height: number, fraction: number) =>
   height / fraction / (2 * Math.tan(((camera.fov / 2) * Math.PI) / 180));
+
+// Sets how sharply a scene is drawn. Phones and tablets get a lighter setting.
+export function setQuality(renderer: THREE.WebGLRenderer, ratio = 2, refraction = 1) {
+  const narrow = matchMedia(NARROW).matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, narrow ? 1.5 : ratio));
+  renderer.transmissionResolutionScale = narrow ? 0.5 : refraction;
+}
 
 // One glass scene inside `container`: same renderer and lights as the home page, drawn only
 // while on screen, fully disposed by the returned function. Nothing loads under reduced
@@ -54,7 +63,7 @@ export function mountStage(
         onUnsupported?.();
         return;
       }
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      setQuality(renderer);
       renderer.toneMapping = T.ACESFilmicToneMapping;
       renderer.setClearColor(0x000000, 1);
       renderer.domElement.style.cssText = "display:block;width:100%;height:100%";
@@ -90,6 +99,7 @@ export function mountStage(
       // Released only now: disposing in the middle of a compile would break it
       if (cancelled) return release();
 
+      let size = "";
       let last = gsap.ticker.time;
       const draw = () => {
         const time = gsap.ticker.time;
@@ -100,7 +110,9 @@ export function mountStage(
       const resize = () => {
         const width = container.clientWidth;
         const height = container.clientHeight;
-        if (!width || !height) return;
+        // Resizing clears the canvas, so only do it when the size really changed
+        if (!width || !height || size === `${width}x${height}`) return;
+        size = `${width}x${height}`;
         renderer.setSize(width, height, false);
         camera.aspect = width / height;
         camera.updateProjectionMatrix();

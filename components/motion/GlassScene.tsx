@@ -9,6 +9,8 @@ import {
   PYRAMID_HALF_BASE,
   PYRAMID_HEIGHT,
 } from "@/components/three/pyramid";
+import { setQuality } from "@/components/three/stage";
+import { NARROW } from "./media";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -54,7 +56,13 @@ export default function GlassScene() {
 
     const mm = gsap.matchMedia();
 
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    const conditions = { motion: "(prefers-reduced-motion: no-preference)", narrow: NARROW };
+
+    // Rebuilt when either condition changes
+    mm.add(conditions, (context) => {
+      const { motion, narrow } = context.conditions as Record<keyof typeof conditions, boolean>;
+      if (!motion) return;
+
       let cancelled = false;
       let dispose: (() => void) | null = null;
 
@@ -69,9 +77,8 @@ export default function GlassScene() {
         if (cancelled) return;
 
         const renderer = new T.WebGLRenderer({ alpha: true, antialias: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
         renderer.toneMapping = T.ACESFilmicToneMapping;
-        renderer.transmissionResolutionScale = 0.75; // the refraction pass, kept affordable
+        setQuality(renderer, 1.5, 0.75); // the refraction pass, kept affordable
         renderer.setClearColor(0x000000, 1); // black is invisible under screen blending
         container.appendChild(renderer.domElement);
         renderer.domElement.style.cssText = "display:block;width:100%;height:100%";
@@ -106,9 +113,22 @@ export default function GlassScene() {
         const pose = poseFor(0);
         const color = new T.Color();
 
-        // How far left the canvas moves so the pyramid clears the service text
+        // How far the canvas moves so the pyramid clears the service text: left beside it,
+        // or on narrow screens up above it
         let slideX = 0;
+        let slideY = 0;
         const measure = () => {
+          if (narrow) {
+            const heading = document.querySelector("#servicii h2")?.parentElement;
+            if (!heading) return;
+            // Halfway between the stuck title and a little below mid screen. clientHeight
+            // holds still while a phone's address bar comes and goes.
+            const top = parseFloat(getComputedStyle(heading).top) || 0;
+            const center =
+              (top + heading.offsetHeight + document.documentElement.clientHeight * 0.55) / 2;
+            slideY = center - container.offsetTop;
+            return;
+          }
           const list = document.querySelector("#servicii ol");
           if (!list) return;
           // The glass can rest turned up to 45 degrees, its widest footprint
@@ -119,13 +139,17 @@ export default function GlassScene() {
         };
 
         let dirty = true;
+        let size = "";
         const resize = () => {
           const w = container.clientWidth;
           const h = container.clientHeight;
+          measure();
+          // Resizing clears the canvas, so only do it when the size really changed
+          if (size === `${w}x${h}`) return;
+          size = `${w}x${h}`;
           renderer.setSize(w, h, false);
           camera.aspect = w / h;
           camera.updateProjectionMatrix();
-          measure();
           dirty = true;
         };
         resize();
@@ -148,9 +172,11 @@ export default function GlassScene() {
           renderer.render(scene, camera);
         };
         const render = () => {
-          const opacity = MAX_OPACITY * fx.fadeIn * fx.fadeOut;
+          // Narrow: fainter while it sits behind the manifest text
+          const dim = narrow ? 0.55 + 0.45 * fx.slide : 1;
+          const opacity = MAX_OPACITY * dim * fx.fadeIn * fx.fadeOut;
           container.style.opacity = String(opacity);
-          container.style.transform = `translateX(${slideX * fx.slide}px)`;
+          container.style.transform = `translate(${slideX * fx.slide}px, ${slideY * fx.slide}px)`;
           if (opacity < 0.005) return;
           const state = [
             fx.scale,
@@ -272,7 +298,7 @@ export default function GlassScene() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none fixed top-1/2 left-1/2 -z-10 size-[90vh] -translate-x-1/2 -translate-y-1/2 opacity-0 mix-blend-screen"
+      className="pointer-events-none fixed top-1/2 left-1/2 -z-10 size-[90vh] -translate-x-1/2 -translate-y-1/2 opacity-0 mix-blend-screen max-lg:top-[50lvh] max-lg:size-[min(50lvh,110vw)]"
     />
   );
 }

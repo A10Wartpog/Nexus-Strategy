@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { bezier, offsetWithin, smooth } from "@/components/ClosingWaves";
+import { NARROW } from "@/components/motion/media";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,11 +24,13 @@ const STRANDS: Record<Theme, number> = { services: 4, projects: 3, steps: 1 };
 type Point = { x: number; y: number; nx: number; ny: number };
 type Box = { width: number; height: number; x: number; y: number };
 
-// In from the right edge and down to the button, clear of the text on the left
-function route({ width: w, height: h, x, y }: Box): Point[] {
-  const start = { x: w + 40, y: h * 0.3 };
+// In from the right edge and down to the button, clear of the text on the left.
+// Narrow screens have no room beside the text: in below the button and up to it.
+function route({ width: w, height: h, x, y }: Box, narrow: boolean): Point[] {
+  const start = { x: w + 40, y: narrow ? y + (h - y) * 0.45 : h * 0.3 };
+  const [c1, c2] = narrow ? [w * 0.9, x + (w - x) * 0.5] : [w * 0.8, w * 0.52];
   const at = (u: number) => ({
-    x: bezier(start.x, w * 0.8, w * 0.52, x, u),
+    x: bezier(start.x, c1, c2, x, u),
     y: bezier(start.y, start.y, y, y, u),
   });
   return Array.from({ length: STEPS + 1 }, (_, i) => {
@@ -40,7 +43,16 @@ function route({ width: w, height: h, x, y }: Box): Point[] {
 }
 
 // progress 0: loose. 1: each strand has gathered into one line, from the button end back.
-function linePath(points: Point[], theme: Theme, line: number, t: number, progress: number) {
+function linePath(
+  points: Point[],
+  theme: Theme,
+  line: number,
+  t: number,
+  progress: number,
+  narrow: boolean,
+) {
+  // Narrow screens pack the lines closer, so they stay in the band under the text
+  const [apart, size] = narrow ? [APART * 0.3, 0.45] : [APART, 1];
   const strands = STRANDS[theme];
   const perStrand = LINES / strands;
   const strand = Math.floor(line / perStrand);
@@ -52,7 +64,7 @@ function linePath(points: Point[], theme: Theme, line: number, t: number, progre
     // Pinched at the button, so every line ends on the same still point
     const pinch = smooth((1 - u) / 0.12);
     // The strands run apart, all on the far side from the text, then join on the way in
-    const join = strand * APART * smooth((0.9 - u) / 0.45);
+    const join = strand * apart * smooth((0.9 - u) / 0.45);
     // Four swells, each tighter than the one before: one per step
     const swell = steps
       ? (0.15 + Math.abs(Math.sin(u * Math.PI * 4))) * (1.9 - Math.floor(Math.min(u, 0.99) * 4) * 0.4)
@@ -62,6 +74,7 @@ function linePath(points: Point[], theme: Theme, line: number, t: number, progre
       join +
       pinch *
         swell *
+        size *
         (1 - gathered) *
         (side * SPREAD * (steps ? 1 : 1.3) +
           Math.sin(u * 11 + line * 0.33 + t) * DRIFT +
@@ -88,10 +101,11 @@ export default function CtaWaves({ theme }: { theme: Theme }) {
     const gradient = svg.querySelector("linearGradient");
     const state = { progress: 1, t: 0 };
     let points: Point[] = [];
+    let narrow = false;
 
     const draw = () => {
       paths.forEach((path, line) =>
-        path.setAttribute("d", linePath(points, theme, line, state.t, state.progress)),
+        path.setAttribute("d", linePath(points, theme, line, state.t, state.progress, narrow)),
       );
     };
     const measure = () => {
@@ -103,7 +117,8 @@ export default function CtaWaves({ theme }: { theme: Theme }) {
         y: y + target.offsetHeight / 2,
       };
       if (!box.width) return; // hidden page
-      points = route(box);
+      narrow = matchMedia(NARROW).matches;
+      points = route(box, narrow);
       gradient?.setAttribute("x1", String(box.width));
       gradient?.setAttribute("x2", String(box.x));
       draw();

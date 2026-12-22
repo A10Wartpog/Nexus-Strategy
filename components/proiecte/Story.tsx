@@ -4,6 +4,7 @@ import { useEffect, useId, useLayoutEffect, useRef, type RefObject } from "react
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+import { useNarrow } from "@/components/motion/media";
 import { lockScroll } from "@/components/motion/SmoothScroll";
 import ProjectCover from "@/components/ProjectCover";
 import { proiectePage as page } from "@/content/proiecte";
@@ -55,6 +56,13 @@ export default function Story({ index, threeD, onSlot, onRead, opener, root, onC
   const next = page.items[(index + 1) % page.items.length];
   // The emblem crosses to the other side from where it sits on the page
   const emblemRight = index % 2 === 0;
+  // Phones and tablets have no side column: the emblem heads the article and scrolls with it
+  const narrow = useNarrow();
+  const cover = !threeD && (
+    <div key={project.slug} className="relative size-full overflow-hidden bg-graphite">
+      <ProjectCover motif={project.motif} />
+    </div>
+  );
 
   // Once per opening: hold the page still and take it out of reach
   useLayoutEffect(() => {
@@ -122,25 +130,25 @@ export default function Story({ index, threeD, onSlot, onRead, opener, root, onC
       aria-modal="true"
       aria-labelledby={titleId}
       data-lenis-prevent
-      className={`fixed inset-0 z-[60] bg-ink ${
+      className={`fixed inset-0 z-[60] bg-ink max-lg:bg-[radial-gradient(circle_at_50%_30%,var(--color-plum),transparent_60vw)] ${
         emblemRight
           ? "bg-[radial-gradient(circle_at_78%_55%,var(--color-plum),transparent_21vw)]"
           : "bg-[radial-gradient(circle_at_22%_55%,var(--color-plum),transparent_21vw)]"
       }`}
     >
-      <div className="absolute inset-x-0 top-0 flex h-20 items-center justify-between px-gutter font-mono text-sm">
+      <div className="absolute inset-x-0 top-0 flex h-20 items-center justify-between px-gutter font-mono text-sm max-md:text-xs">
         <p className="text-mute" aria-hidden="true">
           {String(index + 1).padStart(2, "0")} / {String(page.items.length).padStart(2, "0")}
         </p>
-        <div className="flex gap-10">
-          <button type="button" onClick={onNext} className="cursor-pointer transition-colors hover:text-accent">
+        <div className="flex gap-10 max-lg:gap-4">
+          <button type="button" onClick={onNext} className="cursor-pointer transition-colors hover:text-accent max-lg:min-h-11">
             {page.labels.next} →
           </button>
           <button
             ref={closeButton}
             type="button"
             onClick={onClose}
-            className="btn-glow cursor-pointer px-6 py-3 font-bold"
+            className="btn-glow cursor-pointer px-6 py-3 font-bold max-lg:min-h-11 max-md:px-4"
           >
             {page.labels.close}
           </button>
@@ -148,19 +156,17 @@ export default function Story({ index, threeD, onSlot, onRead, opener, root, onC
       </div>
 
       {/* The emblem's place beside the story; the 3D one is drawn on the shared canvas */}
-      <div
-        ref={onSlot}
-        aria-hidden="true"
-        className={`pointer-events-none absolute top-28 bottom-12 w-[34%] ${
-          emblemRight ? "right-[4%]" : "left-[4%]"
-        }`}
-      >
-        {!threeD && (
-          <div key={project.slug} className="relative size-full overflow-hidden bg-graphite">
-            <ProjectCover motif={project.motif} />
-          </div>
-        )}
-      </div>
+      {!narrow && (
+        <div
+          ref={onSlot}
+          aria-hidden="true"
+          className={`pointer-events-none absolute top-28 bottom-12 w-[34%] ${
+            emblemRight ? "right-[4%]" : "left-[4%]"
+          }`}
+        >
+          {cover}
+        </div>
+      )}
 
       <div
         key={project.slug}
@@ -169,8 +175,16 @@ export default function Story({ index, threeD, onSlot, onRead, opener, root, onC
         onScroll={(event) => onRead(event.currentTarget.scrollTop)}
         className="absolute inset-x-0 top-20 bottom-0 overflow-y-auto overscroll-contain"
       >
-        <article className={`w-[58%] px-gutter pb-24 ${emblemRight ? "" : "ml-[42%]"}`}>
-          <section className="flex min-h-[calc(100svh-5rem)] flex-col justify-center pb-16">
+        <article
+          className={`w-[58%] px-gutter pb-24 max-lg:ml-0 max-lg:w-full ${emblemRight ? "" : "ml-[42%]"}`}
+        >
+          {narrow && (
+            <div ref={onSlot} aria-hidden="true" className="pointer-events-none mt-4 h-[40svh]">
+              {cover}
+            </div>
+          )}
+
+          <section className="flex min-h-[calc(100svh-5rem)] flex-col justify-center pb-16 max-lg:min-h-0 max-lg:pt-12">
             <h2
               id={titleId}
               data-story-reveal
@@ -199,7 +213,7 @@ export default function Story({ index, threeD, onSlot, onRead, opener, root, onC
             <ul className="mt-10 space-y-20">
               {project.figures.map((figure) => (
                 <li key={figure.label} data-story-reveal>
-                  <p className="font-mono text-[clamp(5rem,10vw,12rem)] leading-none font-extrabold tracking-[-0.07em] whitespace-nowrap">
+                  <p className="font-mono text-[clamp(5rem,10vw,12rem)] leading-none font-extrabold tracking-[-0.07em] whitespace-nowrap max-md:text-[min(17vw,5rem)]">
                     {figure.value}
                   </p>
                   <p className="mt-4 text-lead text-mute">{figure.label}</p>

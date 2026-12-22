@@ -10,7 +10,10 @@
   --color-accent: #a78bfa;
   --font-sans: var(--font-geist);
   --font-mono: var(--font-jetbrains);
+}
 
+/* Not inline: the utilities must read these variables, so smaller screens can override them */
+@theme {
   /* Fluid from 1024px up to about 1920px */
   --spacing-gutter: clamp(2.5rem, 5vw, 6rem);
   --spacing-section: clamp(7rem, 12vw, 14rem);
@@ -24,8 +27,18 @@ html {
   background: var(--color-ink);
 }
 
+/* Phones and tablets */
+@media (width < 64rem) {
+  :root {
+    --spacing-gutter: clamp(1.25rem, 5vw, 2.5rem);
+    --spacing-section: clamp(5rem, 14vw, 7rem);
+    --text-display: min(19vw, 7.25rem); /* "Strategy" still fits at 360px */
+    --text-title: clamp(1.875rem, 6vw, 2.6rem);
+    --text-lead: 1.125rem;
+  }
+}
+
 body {
-  min-width: 1024px;
   color: var(--color-paper);
 }
 
@@ -63,7 +76,13 @@ section[id] {
     transition: opacity 400ms ease;
   }
 
-  &:hover::before,
+  /* Touch screens keep :hover after a tap, which would leave the glow stuck on */
+  @media (hover: hover) {
+    &:hover::before {
+      opacity: 0.85;
+    }
+  }
+
   &:focus-visible::before {
     opacity: 0.85;
   }

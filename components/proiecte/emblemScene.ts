@@ -1,5 +1,5 @@
 import { createEmblem, type EmblemKind } from "@/components/three/emblems";
-import { fitDistance, type Stage, type StageScene } from "@/components/three/stage";
+import { fitDistance, setQuality, type Stage, type StageScene } from "@/components/three/stage";
 
 const WORLD = 10; // world units from the top of the screen to the bottom
 
@@ -29,8 +29,7 @@ export function emblemScene(
   view: EmblemView,
   kinds: readonly EmblemKind[],
 ): StageScene {
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-  renderer.transmissionResolutionScale = 0.75;
+  setQuality(renderer, 1.5, 0.75);
   camera.position.z = fitDistance(camera, WORLD, 1);
 
   const emblems = kinds.map((kind) => createEmblem(T, envMap, kind));

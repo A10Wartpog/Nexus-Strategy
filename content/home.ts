@@ -12,6 +12,9 @@ export const nav = [
   { label: "Contact", href: "/contact" },
 ];
 
+// Header button on phones and tablets
+export const menu = { open: "Meniu", close: "Închide" };
+
 export const hero = {
   lead: "Legăm strategia, brandul și campaniile într-o singură direcție, ca oamenii potriviți să te aleagă.",
   cta: "Vezi proiectele",

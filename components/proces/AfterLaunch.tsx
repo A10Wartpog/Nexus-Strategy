@@ -6,7 +6,7 @@ export default function AfterLaunch() {
       <h2 data-page-reveal className="font-mono text-title font-bold tracking-tight">
         {page.after.title}
       </h2>
-      <ul className="mt-20 grid grid-cols-3 gap-12">
+      <ul className="mt-20 grid grid-cols-3 gap-12 max-lg:grid-cols-1">
         {page.after.items.map((item) => (
           <li key={item.name} data-page-reveal>
             <h3 className="font-mono text-[calc(var(--text-title)*0.6)] leading-tight font-bold tracking-tight text-accent">

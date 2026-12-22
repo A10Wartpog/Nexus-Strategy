@@ -7,7 +7,7 @@ export default function Process() {
       <h2 className="font-mono text-title font-bold tracking-tight">
         <TitleLink href="/proces">{process.title}</TitleLink>
       </h2>
-      <ol className="mt-16 grid grid-cols-4 gap-8">
+      <ol className="mt-16 grid grid-cols-4 gap-8 max-lg:grid-cols-2 max-lg:gap-y-12 max-md:grid-cols-1">
         {process.steps.map((step, i) => (
           <li key={step.name} data-reveal className="border-t-2 border-accent pt-6">
             <span className="font-mono text-sm text-accent">{i + 1}</span>

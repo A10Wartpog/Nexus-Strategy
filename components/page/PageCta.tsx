@@ -8,7 +8,7 @@ type Props = { title: string; text: string; theme: Theme };
 // closing waves arriving at it in a way that fits the page.
 export default function PageCta({ title, text, theme }: Props) {
   return (
-    <section data-snap="end" className="relative isolate overflow-hidden border-t border-line px-gutter py-section">
+    <section data-snap="end" className="relative isolate overflow-hidden border-t border-line px-gutter py-section max-lg:pb-44">
       <CtaWaves theme={theme} />
       <h2 data-page-reveal className="max-w-[18ch] font-mono text-title font-bold tracking-tight">
         {title}
