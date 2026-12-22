@@ -1,9 +1,12 @@
+import TitleLink from "@/components/page/TitleLink";
 import { process } from "@/content/home";
 
 export default function Process() {
   return (
     <section id="proces" data-snap className="px-gutter py-section">
-      <h2 className="font-mono text-title font-bold tracking-tight">{process.title}</h2>
+      <h2 className="font-mono text-title font-bold tracking-tight">
+        <TitleLink href="/proces">{process.title}</TitleLink>
+      </h2>
       <ol className="mt-16 grid grid-cols-4 gap-8">
         {process.steps.map((step, i) => (
           <li key={step.name} data-reveal className="border-t-2 border-accent pt-6">

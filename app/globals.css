@@ -91,7 +91,10 @@ section[id] {
   [data-hero-waves] svg,
   [data-hero-line],
   [data-hero-fade],
-  [data-reveal] {
+  [data-reveal],
+  [data-page-line],
+  [data-page-fade],
+  [data-page-reveal] {
     opacity: 0;
   }
 

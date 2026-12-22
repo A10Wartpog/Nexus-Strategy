@@ -111,6 +111,7 @@ export function createPyramid(
     const mesh = new T.Mesh(geometry, clear);
     mesh.position.y = yAt((from + to) / 2);
     group.add(mesh);
+    return mesh;
   };
 
   const shapesFor = (word: string) =>
@@ -165,10 +166,13 @@ export function createPyramid(
   };
 
   const glass = new T.Group();
-  softBand(glass, 0, 0.24 - SEAM / PYRAMID_HEIGHT / 2);
-  softBand(glass, 0.24 + SEAM / PYRAMID_HEIGHT / 2, 0.42 - WORD_GAP / 2);
-  softBand(glass, 0.73 + WORD_GAP / 2, 0.89 - SEAM / PYRAMID_HEIGHT / 2);
-  softBand(glass, 0.89 + SEAM / PYRAMID_HEIGHT / 2, 1);
+  // Blank bands from the tip down
+  const bands = [
+    softBand(glass, 0, 0.24 - SEAM / PYRAMID_HEIGHT / 2),
+    softBand(glass, 0.24 + SEAM / PYRAMID_HEIGHT / 2, 0.42 - WORD_GAP / 2),
+    softBand(glass, 0.73 + WORD_GAP / 2, 0.89 - SEAM / PYRAMID_HEIGHT / 2),
+    softBand(glass, 0.89 + SEAM / PYRAMID_HEIGHT / 2, 1),
+  ];
 
   const nexus = wordSlab("NEXUS", 0.42 + WORD_GAP / 2, 0.57 - WORD_GAP / 2);
   const strategy = wordSlab("STRATEGY", 0.57 + WORD_GAP / 2, 0.73 - WORD_GAP / 2);
@@ -180,8 +184,10 @@ export function createPyramid(
   return {
     root,
     glass,
+    bands, // each mesh already has its own position.y; offset from that
     nexus,
     strategy,
+    letterMaterials: [face, side], // fronts and sides of NEXUS and STRATEGY
     backdrop: backdrop.mesh, // added to the scene, so it does not turn with the pyramid
     setTime(seconds: number) {
       liquid.uniforms.uTime.value = seconds;

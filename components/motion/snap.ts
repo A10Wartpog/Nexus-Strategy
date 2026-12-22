@@ -10,7 +10,12 @@ function snapPoints(limit: number) {
   const header = document.querySelector("header")?.offsetHeight ?? 0;
   const room = window.innerHeight - header;
 
-  return Array.from(document.querySelectorAll<HTMLElement>("[data-snap]"), (element) => {
+  // Visited pages stay in the document while hidden, so only rendered elements count
+  const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-snap]")).filter(
+    (element) => element.getClientRects().length > 0,
+  );
+
+  return elements.map((element) => {
     if (element.dataset.snap === "top") return 0;
     if (element.dataset.snap === "end") return limit;
 
@@ -51,7 +56,7 @@ export function attachSnap(lenis: Lenis) {
   };
 
   const off = lenis.on("virtual-scroll", ({ deltaY, event }) => {
-    if (event.type !== "wheel" || !deltaY || (event as WheelEvent).ctrlKey) return;
+    if (lenis.isStopped || event.type !== "wheel" || !deltaY || (event as WheelEvent).ctrlKey) return;
     if (timer === undefined || Math.sign(deltaY) !== direction) start = lenis.scroll;
     direction = Math.sign(deltaY);
     window.clearTimeout(timer);

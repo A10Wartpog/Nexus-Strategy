@@ -6,9 +6,9 @@ export const site = {
 };
 
 export const nav = [
-  { label: "Servicii", href: "/#servicii" },
-  { label: "Proiecte", href: "/#proiecte" },
-  { label: "Proces", href: "/#proces" },
+  { label: "Servicii", href: "/servicii" },
+  { label: "Proiecte", href: "/proiecte" },
+  { label: "Proces", href: "/proces" },
   { label: "Contact", href: "/contact" },
 ];
 

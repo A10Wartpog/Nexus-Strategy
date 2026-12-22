@@ -4,7 +4,8 @@ import { useLayoutEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import { LOADER_DONE } from "./Loader";
+import { LOADER_DONE, loaderSeen } from "./Loader";
+import { isCovered, PAGE_REVEALED } from "./PageTransition";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,10 +18,12 @@ export default function HomeScenes() {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       // Wait for the loader if it is still covering the page
       const loader = document.querySelector<HTMLElement>("[data-loader]");
-      const loading = !!loader && getComputedStyle(loader).display !== "none";
+      const loading = !loaderSeen() && !!loader && getComputedStyle(loader).display !== "none";
+      // Coming back from another page, wait for the transition panel instead
+      const waitFor = loading ? LOADER_DONE : isCovered() ? PAGE_REVEALED : null;
 
       const intro = gsap
-        .timeline({ paused: loading, defaults: { ease: "power3.out", duration: 1 } })
+        .timeline({ paused: waitFor !== null, defaults: { ease: "power3.out", duration: 1 } })
         .fromTo("[data-hero-waves] svg", { opacity: 0 }, { opacity: 1, duration: 1.6 }, 0)
         .fromTo(
           "[data-hero-line]",
@@ -31,7 +34,7 @@ export default function HomeScenes() {
         .fromTo("[data-hero-fade]", { y: 24, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1 }, 0.6);
 
       const start = () => intro.play();
-      if (loading) window.addEventListener(LOADER_DONE, start, { once: true });
+      if (waitFor) window.addEventListener(waitFor, start, { once: true });
 
       // Scrubbed tweens target wrappers, so they never fight the intro
       gsap
@@ -112,7 +115,9 @@ export default function HomeScenes() {
         document.getElementById(hash)?.scrollIntoView();
       }
 
-      return () => window.removeEventListener(LOADER_DONE, start);
+      return () => {
+        if (waitFor) window.removeEventListener(waitFor, start);
+      };
     });
 
     return () => mm.revert();

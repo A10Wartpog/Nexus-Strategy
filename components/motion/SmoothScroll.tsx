@@ -9,6 +9,32 @@ import { attachSnap } from "./snap";
 
 gsap.registerPlugin(ScrollTrigger);
 
+let active: Lenis | null = null;
+
+// Freezes page scrolling, e.g. under a full-screen panel. Returns the release.
+export function lockScroll() {
+  const html = document.documentElement;
+  const { overflow, scrollbarGutter } = html.style;
+  // The gutter stays reserved so the layout does not shift
+  html.style.overflow = "hidden";
+  html.style.scrollbarGutter = "stable";
+  active?.stop();
+  return () => {
+    html.style.overflow = overflow;
+    html.style.scrollbarGutter = scrollbarGutter;
+    active?.start();
+  };
+}
+
+// Brings Lenis in line after a route change, optionally jumping to a position
+export function syncScroll(top?: number) {
+  if (top !== undefined) window.scrollTo({ top, behavior: "instant" });
+  // Restarting makes Lenis forget any scroll still in flight
+  active?.stop();
+  active?.start();
+  active?.resize();
+}
+
 export default function SmoothScroll() {
   useEffect(() => {
     // matchMedia also tears down and restores if the preference changes live
@@ -16,6 +42,7 @@ export default function SmoothScroll() {
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const lenis = new Lenis({ autoRaf: false });
+      active = lenis;
       const raf = (time: number) => lenis.raf(time * 1000);
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(raf);
@@ -44,6 +71,7 @@ export default function SmoothScroll() {
         gsap.ticker.remove(raf);
         gsap.ticker.lagSmoothing(500, 33); // GSAP defaults
         lenis.destroy();
+        active = null;
       };
     });
 

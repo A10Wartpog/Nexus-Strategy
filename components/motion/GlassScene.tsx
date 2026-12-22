@@ -166,7 +166,19 @@ export default function GlassScene() {
           last = state;
           draw();
         };
-        // Compile shaders and upload geometry now, so the first fade-in does not stall
+        // Compile shaders and upload geometry now, so the first fade-in does not stall.
+        // Compiling runs off the main thread where the browser can.
+        await renderer.compileAsync(scene, camera);
+        const release = () => {
+          window.removeEventListener("resize", resize);
+          pyramid.dispose();
+          envTexture.dispose();
+          pmrem.dispose();
+          renderer.dispose();
+          renderer.forceContextLoss();
+          renderer.domElement.remove();
+        };
+        if (cancelled) return release();
         draw();
         gsap.ticker.add(render);
 
@@ -241,13 +253,7 @@ export default function GlassScene() {
         dispose = () => {
           ctx.revert();
           gsap.ticker.remove(render);
-          window.removeEventListener("resize", resize);
-          pyramid.dispose();
-          envTexture.dispose();
-          pmrem.dispose();
-          renderer.dispose();
-          renderer.forceContextLoss();
-          renderer.domElement.remove();
+          release();
         };
       })();
 

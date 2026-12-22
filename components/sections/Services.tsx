@@ -1,3 +1,4 @@
+import TitleLink from "@/components/page/TitleLink";
 import { services } from "@/content/home";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -8,7 +9,9 @@ export default function Services() {
       <div className="grid grid-cols-12 gap-8">
         <div className="col-span-5">
           <div className="sticky top-32">
-            <h2 className="font-mono text-title font-bold tracking-tight">{services.title}</h2>
+            <h2 className="font-mono text-title font-bold tracking-tight">
+              <TitleLink href="/servicii">{services.title}</TitleLink>
+            </h2>
             <p
               aria-hidden="true"
               data-services-count

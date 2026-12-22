@@ -1,13 +1,27 @@
 "use client";
 
-import { useEffect } from "react";
+import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 
 export const LOADER_DONE = "nexus:loader-done";
 
+// The loader belongs to the first visit only; moving back home must not replay it
+let seen = false;
+export const loaderSeen = () => seen;
+export const markLoaderSeen = () => {
+  seen = true;
+};
+
 // Covers the page from the first server-rendered paint, then hands off to the hero intro.
 export default function Loader() {
-  useEffect(() => {
+  const root = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    if (seen) {
+      // Set directly, not through GSAP, so no revert can bring it back
+      if (root.current) root.current.style.display = "none";
+      return;
+    }
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -39,6 +53,7 @@ export default function Loader() {
         // The hero intro starts while the panel is still lifting
         .add(() => window.dispatchEvent(new Event(LOADER_DONE)), 1.85)
         .add(() => {
+          markLoaderSeen();
           gsap.set("[data-loader]", { display: "none" });
           unlock();
         });
@@ -51,6 +66,7 @@ export default function Loader() {
 
   return (
     <div
+      ref={root}
       data-loader
       data-lenis-prevent
       aria-hidden="true"

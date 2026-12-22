@@ -15,7 +15,7 @@ const DRIFT = 14; // px of idle sway at full spread
 type Point = { x: number; y: number; nx: number; ny: number };
 type Box = { width: number; height: number; x: number; y: number };
 
-const bezier = (a: number, b: number, c: number, d: number, t: number) => {
+export const bezier = (a: number, b: number, c: number, d: number, t: number) => {
   const u = 1 - t;
   return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d;
 };
@@ -40,7 +40,7 @@ function route({ width: w, height: h, x, y }: Box): Point[] {
   });
 }
 
-const smooth = (v: number) => {
+export const smooth = (v: number) => {
   const c = Math.min(Math.max(v, 0), 1);
   return c * c * (3 - 2 * c);
 };
@@ -66,7 +66,7 @@ function linePath(points: Point[], line: number, t: number, progress: number) {
 }
 
 // Layout position, which ignores transforms such as the button's reveal offset
-function offsetWithin(element: HTMLElement, ancestor: HTMLElement) {
+export function offsetWithin(element: HTMLElement, ancestor: HTMLElement) {
   let x = 0;
   let y = 0;
   for (let el: HTMLElement | null = element; el && el !== ancestor; ) {

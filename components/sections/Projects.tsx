@@ -1,10 +1,13 @@
+import TitleLink from "@/components/page/TitleLink";
 import ProjectCover from "@/components/ProjectCover";
 import { projects } from "@/content/home";
 
 export default function Projects() {
   return (
     <section id="proiecte" data-snap className="bg-ink px-gutter py-section">
-      <h2 className="font-mono text-title font-bold tracking-tight">{projects.title}</h2>
+      <h2 className="font-mono text-title font-bold tracking-tight">
+        <TitleLink href="/proiecte">{projects.title}</TitleLink>
+      </h2>
       <ul className="mt-16 grid grid-cols-3 gap-8">
         {projects.items.map((item) => (
           <li key={item.name} data-reveal>
