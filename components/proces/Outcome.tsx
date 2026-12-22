@@ -2,13 +2,16 @@ import Link from "next/link";
 
 import { procesPage as page } from "@/content/proces";
 
+import RideMap from "./RideMap";
+
 // Where the project ended up. The number leads; the rest of its sentence follows.
 export default function Outcome() {
   const { title, figure, text, link } = page.outcome;
   const [value, ...rest] = figure.split(" ");
 
   return (
-    <section data-snap className="px-gutter py-section">
+    <section data-snap className="relative isolate overflow-hidden px-gutter py-section">
+      <RideMap />
       <h2 data-page-reveal className="font-mono text-title font-bold tracking-tight">
         {title}
       </h2>

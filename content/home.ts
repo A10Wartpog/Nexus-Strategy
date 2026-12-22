@@ -105,10 +105,25 @@ export const contact = {
     back: "Înapoi la pagina principală",
   },
   meta: "Contact | Nexus Strategy",
+  next: {
+    title: "Ce urmează",
+    steps: [
+      { name: "Îți răspundem.", text: "Citim mesajul și îți scriem în cel mult două zile lucrătoare." },
+      { name: "Stăm de vorbă.", text: "Un apel sau o cafea, cât să înțelegem ce vrei să schimbi." },
+      { name: "Primești oferta.", text: "Cu preț fix și cu tot ce include." },
+    ],
+  },
   map: {
     title: "Vrei să ne vedem față în față?",
     text: "Ne găsești în centrul Petroșaniului. Scrie-ne mai sus și stabilim o oră pentru o cafea.",
     link: "Deschide harta mare",
     frame: "Hartă: centrul Petroșaniului",
   },
+};
+
+export const notFound = {
+  meta: "Pagina nu există | Nexus Strategy",
+  code: "404",
+  title: "Drumul ăsta nu duce nicăieri",
+  text: "Pagina pe care o cauți nu există sau s-a mutat.",
 };

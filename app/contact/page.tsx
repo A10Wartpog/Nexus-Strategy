@@ -23,6 +23,19 @@ export default function ContactPage() {
               {contact.title}
             </h1>
             <p className="mt-8 max-w-[38ch] text-lead text-pretty">{contact.lead}</p>
+            <h2 className="mt-10 font-mono text-lead font-bold">{contact.next.title}</h2>
+            <ol className="mt-4 space-y-3">
+              {contact.next.steps.map((step, i) => (
+                <li key={step.name} className="grid grid-cols-[2rem_1fr] border-t border-line pt-3">
+                  <span aria-hidden="true" className="font-mono text-sm text-accent">
+                    {i + 1}
+                  </span>
+                  <p className="text-pretty text-mute">
+                    <strong className="font-mono text-paper">{step.name}</strong> {step.text}
+                  </p>
+                </li>
+              ))}
+            </ol>
           </div>
           <ContactForm />
         </div>

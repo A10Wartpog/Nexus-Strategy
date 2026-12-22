@@ -102,7 +102,8 @@ section[id] {
     opacity: 0.18;
   }
 
-  [data-cover] path {
+  [data-cover] path,
+  [data-hero-draw] {
     stroke-dashoffset: 1;
   }
 }

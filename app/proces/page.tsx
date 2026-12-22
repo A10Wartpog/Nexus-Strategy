@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: page.meta };
 export default function ProcesPage() {
   return (
     <PageReveals>
-      <PageHero title={page.title} lead={page.lead} />
+      <PageHero title={page.title} lead={page.lead} theme="steps" />
       <Journey />
       <Outcome />
       <AfterLaunch />

@@ -1,6 +1,7 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { mountStage } from "@/components/three/stage";
 import { procesPage as page } from "@/content/proces";
@@ -22,6 +23,11 @@ export default function Journey() {
       onUnsupported: () => setFlat(true),
     });
   }, []);
+
+  // The list layout is much shorter, so every trigger further down has to be measured again
+  useEffect(() => {
+    if (flat) ScrollTrigger.refresh();
+  }, [flat]);
 
   return (
     <section

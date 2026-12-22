@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: page.meta };
 export default function ServiciiPage() {
   return (
     <PageReveals>
-      <PageHero title={page.title} lead={page.lead} />
+      <PageHero title={page.title} lead={page.lead} theme="services" />
       <ServiceIndex />
       <Connect />
       <Ways />
