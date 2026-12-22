@@ -216,8 +216,10 @@ export default function GlassScene() {
               defaults: { ease: "none" },
               scrollTrigger: {
                 trigger: "[data-manifest]",
-                start: "top bottom",
-                end: "top 50%",
+                // Narrow: ScrollTrigger measures a phone's screen without the address bar,
+                // taller than the hero, so "top bottom" would already be under way at the top
+                start: narrow ? "top 75%" : "top bottom",
+                end: narrow ? "top 35%" : "top 50%",
                 scrub: true,
               },
             })
