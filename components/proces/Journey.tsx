@@ -13,13 +13,16 @@ import { journeyScene } from "./scene";
 gsap.registerPlugin(ScrollTrigger);
 
 const HEADER = 64;
-const FADE = 32; // px of scroll over which a step's text goes out
+const FADE = 32; // least distance in px between a resting text and the start of its fade
+// Where a step's text starts and finishes fading, as fractions of the glass height from its top
+const FADE_FROM = 0.7;
+const FADE_TO = 0.15;
 
 // Upright phones and tablets: glass on top, text below. Matches the classes further down.
 const STACKED = `${NARROW} and (orientation: portrait) and (prefers-reduced-motion: no-preference)`;
 
 // The four steps scroll on the left while one glass object evolves on the right; on upright
-// phones and tablets the object stays in the top half and the steps pass below it.
+// phones and tablets the object stays in the top half and the steps pass over it.
 // Without motion or WebGL there is no scene, and the steps form a plain two-column list.
 export default function Journey() {
   const steps = useRef<HTMLOListElement>(null);
@@ -36,7 +39,7 @@ export default function Journey() {
     });
   }, []);
 
-  // Stacked, each step fades out before it can slide under the glass
+  // Stacked, each step's text rises over the glass and fades out before it reaches the header
   useLayoutEffect(() => {
     const list = steps.current;
     const container = canvas.current;
@@ -46,16 +49,17 @@ export default function Journey() {
     mm.add(STACKED, () => {
       Array.from(list.children as HTMLCollectionOf<HTMLElement>).forEach((step) => {
         const block = step.firstElementChild as HTMLElement;
-        // Where the text is gone: the foot of the glass, or higher if a tall text rests above it
-        const edge = () =>
-          HEADER + Math.min(container.offsetHeight, block.offsetTop - step.offsetTop - FADE);
+        // A tall text rests high up, so its fade has to start above that
+        const from = () =>
+          HEADER +
+          Math.min(container.offsetHeight * FADE_FROM, block.offsetTop - step.offsetTop - FADE);
         gsap.to(step, {
           opacity: 0,
           ease: "none",
           scrollTrigger: {
             trigger: block,
-            start: () => `top ${edge() + FADE}px`,
-            end: () => `top ${edge()}px`,
+            start: () => `top ${from()}px`,
+            end: () => `top ${HEADER + container.offsetHeight * FADE_TO}px`,
             scrub: true,
           },
         });
@@ -83,7 +87,7 @@ export default function Journey() {
         className={
           flat
             ? "grid grid-cols-2 gap-x-16 gap-y-24 px-gutter py-section max-lg:gap-x-8 max-md:grid-cols-1 max-md:gap-y-16"
-            : "pl-gutter motion-reduce:grid motion-reduce:grid-cols-2 motion-reduce:gap-x-16 motion-reduce:gap-y-24 motion-reduce:py-section motion-reduce:pr-gutter max-lg:motion-reduce:gap-x-8 max-md:motion-reduce:grid-cols-1 max-md:motion-reduce:gap-y-16 max-lg:motion-safe:portrait:col-start-1 max-lg:motion-safe:portrait:row-start-1 max-lg:motion-safe:portrait:pr-gutter"
+            : "pl-gutter motion-reduce:grid motion-reduce:grid-cols-2 motion-reduce:gap-x-16 motion-reduce:gap-y-24 motion-reduce:py-section motion-reduce:pr-gutter max-lg:motion-reduce:gap-x-8 max-md:motion-reduce:grid-cols-1 max-md:motion-reduce:gap-y-16 max-lg:motion-safe:portrait:col-start-1 max-lg:motion-safe:portrait:row-start-1 max-lg:motion-safe:portrait:pr-gutter max-lg:motion-safe:portrait:relative max-lg:motion-safe:portrait:z-10"
         }
       >
         {page.steps.map((step, i) => (
